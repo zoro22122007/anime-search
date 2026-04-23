@@ -1,0 +1,73 @@
+:root {
+    --primary: #6c5ce7;
+    --primary-glow: rgba(108, 92, 231, 0.4);
+    --bg-deep: #080808;
+    --card-bg: #121212;
+    --glass: rgba(255, 255, 255, 0.03);
+    --text-pure: #ffffff;
+    --text-mute: #888;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background-color: var(--bg-deep); color: var(--text-pure); font-family: 'Outfit', sans-serif; display: flex; overflow-x: hidden; }
+
+/* Backgrounds */
+.glow-bg { position: fixed; width: 100vw; height: 100vh; background: radial-gradient(circle at 20% 20%, #1a152e 0%, #080808 50%); z-index: -2; }
+.noise-overlay { position: fixed; width: 100%; height: 100%; background: url('https://grainy-gradients.vercel.app/noise.svg'); opacity: 0.03; pointer-events: none; z-index: -1; }
+
+/* Sidebar */
+.sidebar { width: 80px; height: 100vh; position: fixed; left: 0; top: 0; background: rgba(10, 10, 10, 0.8); backdrop-filter: blur(20px); border-right: 1px solid rgba(255,255,255,0.05); display: flex; flex-direction: column; align-items: center; padding: 30px 0; z-index: 100; }
+.logo { font-size: 1.8rem; font-weight: 800; margin-bottom: 50px; cursor: pointer; color: var(--text-pure); letter-spacing: -1px; }
+.logo span { color: var(--primary); }
+
+.nav-links-vertical { display: flex; flex-direction: column; gap: 25px; }
+.nav-btn { width: 50px; height: 50px; border-radius: 15px; border: none; background: transparent; color: var(--text-mute); font-size: 1.2rem; cursor: pointer; transition: 0.4s cubic-bezier(0.2, 1, 0.2, 1); }
+.nav-btn:hover, .nav-btn.active { background: var(--primary); color: white; box-shadow: 0 10px 20px var(--primary-glow); transform: scale(1.1); }
+.dice-btn { border: 1px dashed var(--primary); margin-top: 20px; }
+
+/* Main Content */
+.main-content { margin-left: 80px; width: calc(100% - 80px); padding: 40px 5%; }
+.top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 60px; }
+.search-wrapper { background: var(--glass); padding: 12px 25px; border-radius: 20px; display: flex; align-items: center; width: 400px; border: 1px solid rgba(255,255,255,0.05); transition: 0.4s; }
+.search-wrapper:focus-within { width: 500px; border-color: var(--primary); box-shadow: 0 0 30px var(--primary-glow); }
+.search-wrapper input { background: transparent; border: none; color: white; margin-left: 15px; outline: none; width: 100%; font-size: 1rem; }
+
+.hero-header h1 { font-size: 3.5rem; font-weight: 800; letter-spacing: -2px; }
+.accent-line { width: 80px; height: 5px; background: var(--primary); border-radius: 10px; margin-top: 10px; }
+
+/* Grid & Cards */
+.results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 40px; padding-top: 50px; }
+
+.card { 
+    background: var(--card-bg); border-radius: 24px; overflow: hidden; position: relative; 
+    transition: 0.6s cubic-bezier(0.2, 1, 0.2, 1); border: 1px solid rgba(255,255,255,0.03); 
+    opacity: 0; transform: translateY(30px); cursor: pointer;
+}
+.card.show { animation: slideUp 0.8s ease forwards; }
+
+.card img { width: 100%; height: 320px; object-fit: cover; transition: 0.8s; }
+.card:hover { transform: translateY(-15px) rotate(1deg); border-color: var(--primary); z-index: 5; }
+.card:hover img { transform: scale(1.1); filter: blur(2px) grayscale(0.3); }
+
+/* + Button Logic */
+.action-btn {
+    position: absolute; top: 20px; right: 20px; width: 45px; height: 45px;
+    border-radius: 50%; background: rgba(0,0,0,0.6); backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.1); color: white; cursor: pointer;
+    z-index: 10; opacity: 0; transform: translateY(-10px); transition: 0.4s;
+}
+.card:hover .action-btn { opacity: 1; transform: translateY(0); }
+
+.card-overlay { position: absolute; bottom: 0; width: 100%; padding: 25px 20px; background: linear-gradient(transparent, rgba(0,0,0,0.95) 80%); opacity: 0; transition: 0.4s; }
+.card:hover .card-overlay { opacity: 1; }
+
+@keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
+
+/* Modal */
+.modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.92); backdrop-filter: blur(15px); }
+.modal-content { background: #111; margin: 5% auto; padding: 40px; width: 80%; max-width: 1000px; border-radius: 30px; border: 1px solid var(--primary); position: relative; animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+@keyframes modalPop { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-flex { display: flex; gap: 40px; }
+.modal-img { width: 320px; border-radius: 20px; }
+
+#clearAllBtn { background: rgba(255, 71, 87, 0.1); color: #ff4757; border: 1px solid #ff4757; padding: 10px 25px; border-radius: 15px; cursor: pointer; font-weight: 600; }
